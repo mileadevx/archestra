@@ -44,7 +44,7 @@ concurrency:
 jobs:
   python-mcp-lockfile-check:
     name: MCP Python Lockfile Check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: ./platform

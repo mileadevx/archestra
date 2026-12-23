@@ -83,7 +83,7 @@ jobs:
   # docker-image-scanning.yml; do not duplicate those check names here.
   platform-e2e-build-placeholder:
     name: Build ${{ matrix.name }} Image
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # The explicit run-e2e label runs the real builder; every other PR event
     # gets the required check names without paying for an image build.
     if: ${{ github.event_name == 'pull_request' && (github.event.action != 'labeled' || github.event.label.name != 'run-e2e') }}
@@ -462,7 +462,7 @@ jobs:
     name: Docs Screenshot Validation
     needs: [docs-screenshot-capture]
     if: always() && (github.event_name == 'pull_request' || github.event_name == 'merge_group' || github.event_name == 'workflow_dispatch')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions:
       contents: read
@@ -1548,7 +1548,7 @@ jobs:
     # gate; the event guard keeps it running on merge_group / on-demand runs but
     # reporting skipped (and thus satisfying the ruleset) on ordinary PR pushes.
     if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'merge_group' || github.event.label.name == 'run-e2e') }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     # No permissions needed: this job only inspects `needs.*.result`.
     permissions: {}
@@ -1608,7 +1608,7 @@ jobs:
         platform-quickstart-e2e-tests,
       ]
     if: ${{ always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'merge_group' || github.event.label.name == 'run-e2e') }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions:
       contents: read # Required to checkout the repository and merge Playwright reports.

@@ -22,7 +22,7 @@ jobs:
     name: Release Freeze Check
     # Always run so it can be a required status check - passes immediately for
     # non-release-please PRs and merge queue runs.
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read # Required to inspect the repository context for release-please PRs.
       pull-requests: write # Required to request changes on frozen release PRs.
@@ -85,7 +85,7 @@ jobs:
 
   license-compliance-check:
     name: License Compliance Check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     defaults:
@@ -126,7 +126,7 @@ jobs:
 
   supply-chain-policy:
     name: Supply Chain Policy
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     steps:
@@ -162,7 +162,7 @@ jobs:
   migration-kit-checks:
     name: Migration Kit Checks
     if: github.event_name == 'merge_group'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     steps:
@@ -191,7 +191,7 @@ jobs:
     # runs this on the same commits before anything merges. The public API can
     # compare any two Git refs, including the merge queue's synthetic head.
     if: ${{ !github.event.repository.private }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read # Required for dependency-review-action to read the PR dependency graph via the API.
       pull-requests: write # Required for dependency-review-action PR comments.
@@ -735,7 +735,7 @@ jobs:
   backend-test-inputs:
     name: Detect Backend Test Inputs
     if: github.event_name == 'merge_group'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions:
       contents: read # Required to checkout the repository and fetch the merge group base.
@@ -983,7 +983,7 @@ jobs:
   # can require a single check ("Backend Unit Tests") regardless of shard count.
   backend-unit-tests-gate:
     name: Backend Unit Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Skip under the required name on PRs. On merge_group, always() makes
     # failed, cancelled, or skipped shards turn the gate red — except shards
     # skipped because the input check found no backend changes.
@@ -1168,7 +1168,7 @@ jobs:
   # integration runner fails or is cancelled.
   frontend-integration-tests-gate:
     name: Frontend Integration Tests (MSW)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: always() && github.event_name == 'merge_group'
     needs: [frontend-integration-tests]
     permissions: {}
@@ -1194,7 +1194,7 @@ jobs:
   mac-mini-watchdog:
     name: Mac Mini Watchdog
     if: github.event_name == 'merge_group' && vars.MAC_MINI_CI == 'on'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 12
     permissions:
       actions: write # Required to cancel this workflow run on failover.
@@ -1264,7 +1264,7 @@ jobs:
   helm-chart-linting-and-tests:
     name: Helm Chart Linting and Tests
     if: github.event_name == 'merge_group'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read # Required to checkout the repository and lint/package the Helm chart.
     defaults:

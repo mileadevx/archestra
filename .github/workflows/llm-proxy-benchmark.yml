@@ -60,7 +60,7 @@ jobs:
     concurrency:
       group: llm-proxy-select-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read # Inspect source and previous release metadata.
       pull-requests: read # Read changed paths; no PR code is executed.
@@ -238,7 +238,7 @@ jobs:
     name: Update release benchmark summary
     needs: [select, benchmark]
     if: ${{ always() && !cancelled() && needs.select.outputs.release == 'true' && needs.benchmark.result != 'skipped' }}
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: llm-proxy-publish-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true

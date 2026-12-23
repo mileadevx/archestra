@@ -23,7 +23,7 @@ jobs:
   prepare:
     name: Generate provider update without write credentials
     if: github.repository == 'archestra-ai/archestra' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     outputs:
       ready: ${{ steps.generate.outputs.ready }}
@@ -127,7 +127,7 @@ jobs:
     name: Propose generated provider update
     needs: prepare
     if: github.repository == 'archestra-ai/archestra' && github.ref == 'refs/heads/main' && needs.prepare.outputs.ready == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     steps:
       - name: Checkout trusted platform publication script

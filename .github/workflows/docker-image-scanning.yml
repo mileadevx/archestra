@@ -23,7 +23,7 @@ concurrency:
 jobs:
   classify:
     name: Classify release image scan
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read # Required to checkout scan policy and image sources.
     outputs:
@@ -132,7 +132,7 @@ jobs:
     name: Release Image Security
     needs: [classify, scan-release-images]
     if: ${{ always() }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read # Required to checkout scan policy and image sources.
       pull-requests: read # Recheck the queue release PR head and target after scanning.
@@ -175,7 +175,7 @@ jobs:
     name: Docker Image Scanning (${{ matrix.name }})
     needs: [release-image-security]
     if: ${{ always() }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       matrix:
         name: [Platform, MCP Server Base, p4 Shim]
@@ -191,7 +191,7 @@ jobs:
     name: ${{ format('Docker Image Scanning ({0}{1}{1} matrix.name {2}{2})', '$', '{', '}') }} # zizmor: ignore[obfuscation] literal legacy required context contains Actions delimiters
     needs: [release-image-security]
     if: ${{ always() }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Require release image security decision
         env:
@@ -201,7 +201,7 @@ jobs:
   manual-platform-byte-scan:
     name: Manual Docker Image Scanning (Platform, byte-derived)
     if: ${{ github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     permissions:
       contents: read # Required to checkout scan policy and image sources.

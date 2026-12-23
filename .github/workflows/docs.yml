@@ -40,7 +40,7 @@ jobs:
   docs-image-policy:
     name: Docs Image Policy
     if: github.event_name != 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     steps:
@@ -56,7 +56,7 @@ jobs:
   docs-links:
     name: Docs Link Check
     if: github.event_name != 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 75
     permissions:
       contents: read
@@ -131,7 +131,7 @@ jobs:
     needs: [docs-screenshot-capture]
     # Merge-queue validation lives beside its image producer in platform-e2e-tests.yml.
     if: always() && github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions:
       contents: read
