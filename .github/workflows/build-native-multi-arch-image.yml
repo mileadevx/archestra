@@ -118,7 +118,7 @@ jobs:
   reuse-image:
     name: Reuse unchanged ${{ inputs.image_name }} image
     if: ${{ inputs.push_image && (inputs.auth_provider == 'gar' || inputs.auth_provider == 'ghcr') && inputs.reuse_from_version != '' && !startsWith(inputs.checkout_ref, 'platform-v') }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read # Required to compare the image's source and build recipe.
       packages: write # Publish images and caches using the repository token.
@@ -314,7 +314,7 @@ jobs:
     # The build can succeed after reuse-image is skipped. Override the implicit
     # success() check so its skipped ancestor cannot suppress the image tag.
     if: ${{ !cancelled() && inputs.push_image && needs.build-image.result == 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs:
       - build-image
     permissions:

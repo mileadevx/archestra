@@ -12,7 +12,7 @@ concurrency:
 jobs:
   clear-cache:
     name: Clear GitHub Actions Cache
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       actions: write # Required to list and delete Actions caches.
       contents: read # Required to checkout the repository for local workflow context.

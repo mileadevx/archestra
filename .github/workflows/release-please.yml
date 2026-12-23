@@ -28,7 +28,7 @@ jobs:
   release-please:
     name: Release Please
     if: ${{ inputs.handoff-fixture || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release/') }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write # Required to update manifests and release metadata in the repository.
       pull-requests: write # Required for release-please PR creation and updates.
@@ -512,7 +512,7 @@ jobs:
     name: Publish release
     # No failed or skipped build is acceptable. Publish automatically after all builds.
     if: ${{ needs.release-please.outputs.platform_should_publish == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       # Serialize publication within each release channel.
       group: release-publication-${{ github.ref_name == 'main' && 'beta' || 'stable' }}
@@ -667,7 +667,7 @@ jobs:
     if: ${{ github.ref == 'refs/heads/main' && needs.publish-github-release.result == 'success' }}
     needs:
       - publish-github-release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       actions: write # Start the Update Terraform Provider workflow.
     steps:
@@ -700,7 +700,7 @@ jobs:
       - publish-platform-helm-chart
       - publish-github-release
     if: ${{ always() && needs.release-please.outputs.platform_should_publish == 'true' && contains(needs.*.result, 'failure') }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions: {}
     steps:
       - name: Post failure alert to Slack
@@ -739,7 +739,7 @@ jobs:
     name: Verify non-publishing artifact handoff
     needs: [release-please]
     if: ${{ needs.release-please.outputs.handoff_fixture == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     steps:

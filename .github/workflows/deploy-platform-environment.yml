@@ -57,7 +57,7 @@ env:
 jobs:
   deploy:
     name: Deploy ${{ inputs.environment }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read # Required to check out the chart and deployment values.
       id-token: write # Required for Google Workload Identity Federation.

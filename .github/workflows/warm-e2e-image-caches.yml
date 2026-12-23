@@ -39,7 +39,7 @@ jobs:
     name: Warm E2E Image Caches
     # Same arch as the e2e runners (X64) so ${{ runner.arch }} in the keys
     # matches; a small runner suffices — this job only pulls and saves.
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions:
       contents: read

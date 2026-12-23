@@ -19,7 +19,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       startsWith(github.head_ref, 'release-please--branches--') &&
       endsWith(github.head_ref, '--components--platform')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     outputs:
@@ -136,7 +136,7 @@ jobs:
       needs.openapi.result == 'success' &&
       needs.screenshots.result == 'success' &&
       needs.benchmark.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: release-generation-publish-${{ github.event.pull_request.number }}
       cancel-in-progress: false

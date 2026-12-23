@@ -24,7 +24,7 @@ jobs:
   identity:
     name: Propose latest stable client identity versions
     if: github.repository == 'archestra-ai/archestra' && github.event.schedule != '41 6 * * *'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     outputs:
       pushed: ${{ steps.push.outputs.pushed }}
@@ -297,7 +297,7 @@ jobs:
   agent-runtime:
     name: Propose agent runtime CLI updates
     if: github.repository == 'archestra-ai/archestra' && github.event.schedule != '23 * * * *'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     outputs:
       pushed: ${{ steps.push.outputs.pushed }}
@@ -446,7 +446,7 @@ jobs:
   playwright-mcp:
     name: Propose upstream Playwright MCP updates
     if: github.repository == 'archestra-ai/archestra' && github.event.schedule != '23 * * * *'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     outputs:
       pushed: ${{ steps.push.outputs.pushed }}
@@ -580,7 +580,7 @@ jobs:
         needs.identity.result == 'failure' || needs.identity.outputs.pushed == 'true' ||
         needs.agent-runtime.result == 'failure' || needs.agent-runtime.outputs.pushed == 'true' ||
         needs.playwright-mcp.result == 'failure' || needs.playwright-mcp.outputs.pushed == 'true')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 2
     permissions: {}
     steps:

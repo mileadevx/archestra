@@ -21,7 +21,7 @@ concurrency:
 jobs:
   toggle-release-freeze:
     name: Toggle Release Freeze
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
